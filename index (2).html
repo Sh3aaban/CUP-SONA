@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CUPSONA | كوبايات مفيش منها اتنين</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a href="#top" class="logo" dir="ltr">CUP<span>SONA</span></a>
+    </header>
+
+  <nav class="taskbar">
+    <a href="#story"><i>🏠</i><span data-en="Story">حكايتنا</span></a>
+    <a href="#shop"><i>☕</i><span data-en="Cups">الكوبايات</span></a>
+    <a href="#order"><i>📝</i><span data-en="Order">الطلب</span></a>
+    <button id="openCart" type="button"><i>🛒</i><span data-en="Cart">السلة</span> <b id="cartCount">0</b></button>
+    <a href="https://wa.me/201274183333" target="_blank" rel="noopener"><i>💬</i><span data-en="WhatsApp">واتساب</span></a>
+    <button id="langBtn" type="button"><i>🌐</i><span id="langLabel">English</span></button>
+  </nav>
+
+  <main id="top">
+    <section id="story" class="hero">
+      <div>
+        <h1><span data-en="Our Story">حكايتنا</span><br><em><span data-en="No two cups alike">كوباية مفيش منها اتنين</span></em></h1>
+        <p><span data-en="We believe everyone is different, so why should your cup look like anyone else's? Every CUPSONA design is made only once.">إحنا مؤمنين إن كل واحد مختلف، فليه الكوباية بتاعته تبقى زي أي حد؟ عشان كده كل تصميم في CUPSONA بيتعمل مرة واحدة بس.</span></p>
+        <a href="#shop" class="btn"><span data-en="Order now">اطلب دلوقتي</span></a>
+        <button id="surprise" class="btn ghost" type="button"><span data-en="Surprise me 🎲">فاجئني 🎲</span></button>
+      </div>
+      <div id="heroCup" class="hero-cup"></div>
+    </section>
+
+    <section id="shop" class="shop">
+      <h2><span data-en="The Collection">المجموعة</span></h2>
+      <div id="filters" class="filters"></div>
+      <div id="grid" class="grid"></div>
+    </section>
+
+    <section id="order" class="order">
+      <h2><span data-en="Order your cup">اطلب كوبايتك</span></h2>
+      <p class="pay"><span data-en="Pay by InstaPay or cash to this number">الدفع متاح إنستاباي أو كاش على الرقم</span><br><b dir="ltr">01274183333</b>
+        <button type="button" id="copyNum"><span data-en="Copy">نسخ</span></button></p>
+      <form id="orderForm">
+        <ul id="orderItems"></ul>
+        <label><span data-en="Name">الاسم</span><input name="name" required autocomplete="name"></label>
+        <label><span data-en="Mobile number">رقم الموبايل</span><input name="phone" type="tel" required dir="ltr" pattern="01[0125][0-9]{8}" title="رقم مصري من 11 رقم بيبدأ بـ 01" autocomplete="tel"></label>
+        <label><span data-en="Address">العنوان</span><textarea name="address" rows="2" required autocomplete="street-address"></textarea></label>
+        <label><span data-en="Payment method">طريقة الدفع</span><select name="pay"><option data-en="InstaPay">إنستاباي</option><option data-en="Cash">كاش</option></select></label>
+        <label><span data-en="Notes (optional)">ملاحظات (اختياري)</span><textarea name="notes" rows="2"></textarea></label>
+        <button type="submit" class="btn"><span data-en="Send order on WhatsApp">ابعت الطلب على واتساب</span></button>
+      </form>
+    </section>
+  </main>
+
+  <footer><span dir="ltr">CUPSONA</span> — <span data-en="One cup, one person">كوباية واحدة، لشخص واحد</span></footer>
+
+  <div id="overlay" class="overlay" hidden></div>
+  <aside id="cart" class="cart" aria-label="سلة المشتريات">
+    <div class="cart-head">
+      <h3><span data-en="Your cart">سلتك</span></h3>
+      <button id="closeCart" type="button" aria-label="إغلاق">✕</button>
+    </div>
+    <ul id="cartItems"></ul>
+    <div class="cart-foot">
+      <p><span data-en="Total:">الإجمالي:</span> <b id="total">0 ج.م</b></p>
+      <button id="checkout" class="btn" type="button"><span data-en="Continue to order">أكمل الطلب</span></button>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
